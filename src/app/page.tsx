@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,7 +14,7 @@ import { PortfolioImage } from "@/components/ui/PortfolioImage";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { profile } from "@/data/profile";
 import { homeFeaturedProjects } from "@/data/projects";
-import { robotProjects } from "@/data/robotics";
+import { macRi3dExperience, robotProjects } from "@/data/robotics";
 import { musicAccomplishments, repertoire } from "@/data/music";
 
 export const metadata: Metadata = {
@@ -43,10 +43,14 @@ export default function Home() {
         image={profile.profileImage}
       />
 
-      <section className="home-about section-block">
+      <section
+        id="home-content"
+        className="home-about section-block"
+        data-tone="paper"
+      >
         <Container>
           <div className="about-layout">
-            <AnimatedSection>
+            <AnimatedSection className="about-introduction">
               <SectionHeading
                 title="About Jonathan"
                 description="Jonathan builds software, programs competition robots, and plays trumpet. His work emphasizes reliability, clear design, and disciplined execution."
@@ -61,25 +65,38 @@ export default function Home() {
             <div className="home-highlights">
               {profile.highlights.map((item) => (
                 <AnimatedSection key={item.title}>
-                  <Link href={item.href} className="highlight-link group">
-                    <h3 className="mt-4 text-xl font-semibold text-white">
-                      {item.title}
-                    </h3>
-                    <p className="font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-blue-300">
-                      {item.metric}
-                    </p>
-
-                    <p className="mt-3 text-sm leading-6 text-slate-300">
-                      {item.description}
-                    </p>
-                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-blue-200">
-                      {highlightActions[item.href] ?? `View ${item.title}`}
-                      <ArrowRight
-                        aria-hidden="true"
-                        size={16}
-                        className="transition group-hover:translate-x-1"
-                      />
-                    </span>
+                  <Link
+                    href={item.href}
+                    className="highlight-link group"
+                    data-tone={
+                      item.href === "/projects"
+                        ? "blue"
+                        : item.href === "/music"
+                          ? "paper"
+                          : "blue"
+                    }
+                  >
+                    <div className="highlight-title">
+                      <h3 className="mt-4 text-xl font-semibold text-white">
+                        {item.title}
+                      </h3>
+                      <p className="font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-blue-300">
+                        {item.metric}
+                      </p>
+                    </div>
+                    <div className="highlight-description">
+                      <p className="mt-3 text-sm leading-6 text-slate-300">
+                        {item.description}
+                      </p>
+                      <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-blue-200">
+                        {highlightActions[item.href] ?? `View ${item.title}`}
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          size={16}
+                          className="transition group-hover:translate-x-1"
+                        />
+                      </span>
+                    </div>
                   </Link>
                 </AnimatedSection>
               ))}
@@ -110,13 +127,13 @@ export default function Home() {
         </Container>
       </section>
 
-      <section className="py-20 sm:py-24">
+      <section className="home-robotics section-block">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+          <div className="home-robotics-heading">
             <AnimatedSection>
               <SectionHeading
                 title="FRC robotics software"
-                description="Robot programming, autonomous path planning, vision, controls, and mentoring with FIRST Robotics Competition (FRC) Teams 854 and 9062."
+                description="Programming Lead for MAC Ri3D at McMaster University, alongside robot programming, autonomous path planning, vision, controls, and mentoring with FRC Teams 854 and 9062."
               />
               <div className="mt-8">
                 <ButtonLink href="/projects#robotics" variant="secondary">
@@ -124,43 +141,87 @@ export default function Home() {
                   <ArrowRight aria-hidden="true" size={16} />
                 </ButtonLink>
               </div>
-              <Image
-                src="/images/robotics/FIRSTCanada-logo.png"
-                alt="FIRST Robotics Canada"
-                width={1692}
-                height={471}
-                className="mt-10 h-12 w-auto opacity-80 transition duration-300 hover:opacity-100"
-              />
             </AnimatedSection>
-            <AnimatedSection>
-              <ExperienceCard
-                title={featuredRobot.title}
-                meta={featuredRobot.season}
-                description={featuredRobot.description}
-                bullets={featuredRobot.technicalHighlights}
-                badges={["Java", "WPILib", "Controls", "Testing"]}
-              />
-            </AnimatedSection>
+            <Image
+              src="/images/robotics/FIRSTCanada-logo.png"
+              alt="FIRST Robotics Canada"
+              width={1692}
+              height={471}
+              className="robotics-partner"
+            />
           </div>
+          <AnimatedSection>
+            <article className="home-robotics-current">
+              <Image
+                src={macRi3dExperience.gameLogo}
+                alt="MAC Ri3D — Robot in 3 Days"
+                width={631}
+                height={350}
+                sizes="(max-width: 767px) 88vw, 320px"
+                className="h-auto w-full rounded-lg"
+              />
+              <div>
+                <h3 className="experience-title">
+                  {macRi3dExperience.role} · MAC Ri3D
+                </h3>
+                <p className="mt-2 text-sm text-blue-200">
+                  McMaster University · {macRi3dExperience.year}
+                </p>
+                <p className="mt-3 text-sm leading-6 text-slate-300">
+                  {macRi3dExperience.summary}
+                </p>
+                <ButtonLink
+                  href="/projects#mac-ri3d"
+                  variant="ghost"
+                  className="mt-4"
+                >
+                  View MAC Ri3D experience
+                  <ArrowRight aria-hidden="true" size={16} />
+                </ButtonLink>
+              </div>
+            </article>
+          </AnimatedSection>
+          <figure className="robotics-feature-media">
+            <PortfolioImage
+              src={featuredRobot.image}
+              alt={featuredRobot.imageAlt}
+              aspect="aspect-[16/9]"
+              sizes="(max-width: 768px) 100vw, 88vw"
+            />
+            <figcaption>
+              <span>{featuredRobot.title}</span>
+              <span>{featuredRobot.season}</span>
+            </figcaption>
+          </figure>
+          <AnimatedSection>
+            <ExperienceCard
+              title={featuredRobot.title}
+              meta={featuredRobot.season}
+              description={featuredRobot.description}
+              bullets={featuredRobot.technicalHighlights}
+              badges={["Java", "WPILib", "Controls", "Testing"]}
+            />
+          </AnimatedSection>
         </Container>
       </section>
 
       <section className="home-music section-block">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-            <AnimatedSection>
+          <div className="home-music-layout">
+            <AnimatedSection className="home-music-photo">
               <PortfolioImage
                 src="/images/music/jlhb.jpeg"
                 alt="Jonathan Graydon performing with the Jack Long National Honour Band"
-                aspect="aspect-[4/3]"
+                aspect="aspect-[4/5]"
               />
+              <p className="media-caption">Jack Long National Honour Band</p>
             </AnimatedSection>
             <AnimatedSection>
               <SectionHeading
                 title="Trumpet performance"
                 description="Solo repertoire, honour bands, university ensembles, lead trumpet in jazz, and festival awards."
               />
-              <div className="liquid-glass-surface glass-card mt-7 rounded-lg border border-white/10 p-5">
+              <div className="home-music-record" data-tone="paper">
                 <h3 className="mt-3 text-xl font-semibold text-white">
                   {featuredMusic.title}
                 </h3>
@@ -172,7 +233,7 @@ export default function Home() {
                   {featuredMusic.description}
                 </p>
               </div>
-              <div className="liquid-glass-surface glass-card mt-5 rounded-lg border border-white/10 p-5">
+              <div className="home-music-record">
                 <h3 className="mt-3 text-xl font-semibold text-white">
                   {musicAccomplishments[0].title}
                 </h3>
