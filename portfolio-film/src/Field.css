@@ -1,0 +1,244 @@
+.field-scene {
+  --field-ink: #101819;
+  --field-paper: #f3f1ea;
+  --field-accent: #ed492d;
+  overflow: hidden;
+  color: var(--field-paper);
+  background: var(--field-ink);
+  font-family: var(--body, Arial), sans-serif;
+  font-weight: 400;
+  text-align: left;
+}
+
+.field-scene * {
+  box-sizing: border-box;
+}
+.field-headline {
+  font-family: var(--display, "Arial Narrow"), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.field-label {
+  font: 500 24px/1.2 var(--mono, monospace);
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+}
+.field-accent {
+  color: #ff795e;
+}
+.field-paper-accent {
+  color: #a73523;
+}
+
+/* A fixed field notebook opposite a moving competition photograph. */
+.field-competition-photo {
+  position: absolute;
+  inset: 0 0 0 882px;
+  overflow: hidden;
+}
+.field-next-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.field-photo-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgb(12 16 17 / 78%), transparent 32%);
+}
+.field-photo-caption {
+  position: absolute;
+  right: 86px;
+  bottom: 86px;
+  color: white;
+}
+.field-robot-copy {
+  position: absolute;
+  top: 88px;
+  left: 88px;
+  width: 744px;
+}
+.field-iron-title {
+  margin-top: 57px;
+  font-size: 181px;
+  text-transform: uppercase;
+  line-height: 0.77;
+}
+.field-iron-title span {
+  color: var(--field-accent);
+}
+.field-role {
+  margin-top: 50px;
+  font-size: 52px;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+}
+.field-tools {
+  margin-top: 8px;
+  color: #d5dcd6;
+  font-size: 33px;
+  letter-spacing: -0.035em;
+}
+.field-autonomous {
+  margin-top: 51px;
+}
+.field-autonomous svg {
+  display: block;
+}
+.field-autonomous .field-label {
+  margin-top: 15px;
+  color: #d1d8d1;
+  font-size: 22px;
+}
+.field-qualification {
+  margin-top: 46px;
+  font-size: 39px;
+  letter-spacing: -0.045em;
+  line-height: 1.14;
+}
+
+/* A photographic spread pairs the competition machine and the club artwork. */
+.field-leadership {
+  background: var(--field-paper);
+  color: var(--field-ink);
+}
+.field-lead-top {
+  position: absolute;
+  inset: 85px 90px auto;
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--field-ink);
+}
+.field-plate {
+  position: absolute;
+  overflow: hidden;
+  top: 177px;
+  height: 425px;
+}
+.field-mentor-plate {
+  left: 90px;
+  width: 970px;
+  background: #1d2228;
+}
+.field-mentor-build {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 342px;
+  height: 425px;
+  border-left: 15px solid var(--field-paper);
+}
+.field-ri3d-plate {
+  right: 90px;
+  width: 708px;
+  background: #932f38;
+}
+.field-mentor-copy,
+.field-ri3d-copy {
+  position: absolute;
+  top: 649px;
+}
+.field-mentor-copy {
+  left: 90px;
+}
+.field-ri3d-copy {
+  left: 1122px;
+}
+.field-lead-title {
+  margin-top: 10px;
+  font-size: 106px;
+  line-height: 0.98;
+}
+.field-lead-role {
+  margin-top: 16px;
+  font-size: 43px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.field-lead-detail {
+  margin-top: 22px;
+  font-size: 35px;
+  line-height: 1.17;
+  letter-spacing: -0.04em;
+  color: #37423e;
+}
+
+/* The soloist holds the frame while the second photograph opens onto the orchestra. */
+.field-music {
+  background: #171716;
+}
+.field-performer {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 750px;
+  overflow: hidden;
+}
+.field-orchestra {
+  position: absolute;
+  left: 750px;
+  right: 0;
+  top: 0;
+  height: 454px;
+  overflow: hidden;
+}
+.field-orchestra-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgb(11 12 12 / 87%), transparent 46%);
+}
+.field-orchestra-caption {
+  position: absolute;
+  left: 74px;
+  bottom: 30px;
+  color: #fff;
+  font-size: 21px;
+}
+.field-music-copy {
+  position: absolute;
+  top: 512px;
+  left: 824px;
+  right: 86px;
+}
+.field-music-title {
+  margin-top: 5px;
+  font-size: 137px;
+  line-height: 1.02;
+  letter-spacing: -0.052em;
+}
+.field-music-stats {
+  display: flex;
+  align-items: center;
+  gap: 74px;
+  padding: 24px 0 29px;
+  margin-top: 27px;
+  border-top: 1px solid #797972;
+  border-bottom: 1px solid #797972;
+}
+.field-music-stats > div {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+.field-music-stats strong {
+  font:
+    700 87px/0.95 var(--display, "Arial Narrow"),
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.field-music-stats span {
+  font-size: 35px;
+  letter-spacing: -0.04em;
+}
+.field-music-award {
+  margin-top: 34px;
+  font-size: 39px;
+  letter-spacing: -0.04em;
+}
+.field-award-year {
+  padding-right: 10px;
+  color: #ff795e;
+  font-family: var(--mono, monospace);
+  font-size: 31px;
+}

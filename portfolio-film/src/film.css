@@ -1,0 +1,251 @@
+@import "@fontsource/barlow-condensed/latin-600.css";
+@import "@fontsource/barlow-condensed/latin-700.css";
+@import "@fontsource/barlow-condensed/latin-800.css";
+@import "@fontsource/barlow/latin-400.css";
+@import "@fontsource/barlow/latin-600.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+
+.film {
+  --paper: #f3f1ea;
+  --ink: #101819;
+  --accent: #ed492d;
+  --display: "Barlow Condensed", sans-serif;
+  --body: "Barlow", sans-serif;
+  --mono: "IBM Plex Mono", monospace;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--body);
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.film *,
+.film *::before,
+.film *::after {
+  box-sizing: border-box;
+}
+
+.identity,
+.web-projects,
+.toolkit,
+.recital,
+.credits {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--paper);
+}
+.film-kicker {
+  font: 500 26px/1.25 var(--mono);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+.identity-top,
+.credits-top {
+  position: absolute;
+  left: 98px;
+  right: 98px;
+  top: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.identity-mark {
+  display: flex;
+  gap: 23px;
+  align-items: center;
+}
+.identity-mark img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  filter: brightness(0);
+}
+.name-block {
+  position: absolute;
+  left: 91px;
+  top: 228px;
+  z-index: 2;
+}
+.name-line {
+  font: 800 231px/0.81 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.038em;
+  padding: 3px 8px 14px 0;
+}
+.name-block p {
+  margin: 48px 0 0 5px;
+  font: 600 44px/1.1 var(--body);
+}
+.film-bottom-row {
+  position: absolute;
+  left: 98px;
+  right: 98px;
+  bottom: 74px;
+  border-top: 2px solid var(--ink);
+  padding-top: 21px;
+  display: flex;
+  justify-content: space-between;
+}
+.web-projects {
+  color: var(--paper);
+  background: #172321;
+}
+.web-rail {
+  position: absolute;
+  left: 96px;
+  top: 85px;
+}
+.web-rail h2,
+.tools-caption,
+.recital-title {
+  font: 700 134px/0.86 var(--display);
+  letter-spacing: -0.025em;
+  margin: 36px 0 0;
+}
+.web-current {
+  position: absolute;
+  left: 96px;
+  bottom: 194px;
+  width: 615px;
+}
+.web-current h3 {
+  font: 700 76px/0.94 var(--display);
+  margin: 18px 0 22px;
+}
+.web-current p,
+.tools-proof p {
+  font: 400 36px/1.18 var(--body);
+  margin: 0;
+}
+.web-steps {
+  position: absolute;
+  bottom: 90px;
+  left: 96px;
+  display: flex;
+  gap: 10px;
+}
+.web-steps i {
+  height: 7px;
+  width: 143px;
+}
+.web-window {
+  position: absolute;
+  right: 0;
+  left: 768px;
+  top: 135px;
+  height: 811px;
+  padding: 28px 0 28px 28px;
+  background: #cbd7d0;
+  overflow: hidden;
+}
+.web-screen {
+  position: absolute;
+  inset: 67px -115px 67px 58px;
+  display: flex;
+  align-items: center;
+}
+.web-screen img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 18px 60px #11241d38;
+}
+.toolkit {
+  background: var(--paper);
+}
+.tools-main {
+  position: absolute;
+  top: 92px;
+  left: 96px;
+  width: 790px;
+}
+.tools-caption {
+  font-size: 125px;
+}
+.tools-proof {
+  padding-top: 43px;
+  margin-top: 37px;
+  border-top: 2px solid var(--ink);
+}
+.tools-proof h3 {
+  font: 700 52px/1.05 var(--display);
+  margin: 10px 0 14px;
+}
+.tools-proof p {
+  font-size: 32px;
+}
+.tools-ledger {
+  position: absolute;
+  left: 1033px;
+  right: 92px;
+  top: 138px;
+}
+.tools-ledger section {
+  border-top: 2px solid #87938f;
+  padding: 24px 0;
+}
+.tools-ledger strong {
+  display: block;
+  font: 700 38px/1 var(--display);
+}
+.tools-ledger p {
+  margin: 10px 0 0;
+  font: 400 32px/1.19 var(--body);
+}
+.recital {
+  background: #0e1415;
+  color: var(--paper);
+}
+.recital-panel {
+  position: absolute;
+  left: 93px;
+  bottom: 95px;
+}
+.recital-title {
+  font-size: 160px;
+  margin: 12px 0 24px;
+}
+.recital-panel p {
+  font: 600 42px/1.12 var(--body);
+  margin: 0;
+}
+.credits {
+  background: #172321;
+  color: var(--paper);
+}
+.credits-left {
+  position: absolute;
+  left: 98px;
+  top: 253px;
+  width: 1060px;
+}
+.credits-name {
+  margin: 0;
+  font: 800 167px/0.85 var(--display);
+  letter-spacing: -0.035em;
+}
+.credits-contact {
+  margin-top: 66px;
+  padding-top: 30px;
+  border-top: 2px solid #9aac9f;
+  width: 860px;
+}
+.credits-url {
+  font: 700 72px/1.1 var(--display);
+}
+.credits-links {
+  font: 400 37px/1.6 var(--body);
+  margin-top: 9px;
+}
+.credits-photo {
+  position: absolute;
+  right: 88px;
+  top: 80px;
+  width: 610px;
+  height: 923px;
+  overflow: hidden;
+}
+.credits-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
