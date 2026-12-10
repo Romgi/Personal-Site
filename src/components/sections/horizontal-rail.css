@@ -1,0 +1,162 @@
+.horizontal-rail {
+  --rail-gap: clamp(14px, 2vw, 28px);
+  margin-top: clamp(18px, 2.4vw, 34px);
+  min-width: 0;
+}
+
+.horizontal-rail__controls,
+.horizontal-rail__buttons {
+  display: flex;
+  align-items: center;
+}
+
+.horizontal-rail__controls {
+  gap: 1rem;
+  margin-bottom: 12px;
+  visibility: hidden;
+}
+
+.horizontal-rail[data-ready="true"] .horizontal-rail__controls {
+  visibility: visible;
+}
+
+.horizontal-rail__position {
+  color: var(--muted);
+  font:
+    400 12px/1 var(--font-geist-mono),
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.horizontal-rail__position > :nth-child(2) {
+  color: var(--foreground);
+}
+
+.horizontal-rail__line {
+  flex: 1;
+  border-top: 1px solid var(--hairline);
+}
+
+.horizontal-rail__buttons {
+  gap: 6px;
+}
+
+.horizontal-rail__buttons button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--control-border);
+  border-radius: 50%;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.horizontal-rail__buttons button[aria-disabled="true"] {
+  color: var(--control-border);
+  border-color: var(--hairline);
+  cursor: default;
+}
+
+.horizontal-rail__buttons button[aria-disabled="false"]:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.horizontal-rail :is(button, .horizontal-rail__track):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.horizontal-rail__track {
+  position: relative;
+  display: flex;
+  gap: var(--rail-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--control-border) transparent;
+  scrollbar-width: thin;
+}
+
+.horizontal-rail[data-ready="true"] .horizontal-rail__track {
+  scrollbar-width: none;
+}
+
+.horizontal-rail__track > * {
+  flex: none;
+  min-width: 0;
+  scroll-snap-align: center;
+}
+
+.horizontal-rail--projects .project-card {
+  width: 88%;
+}
+
+.horizontal-rail--photos {
+  --photo-height: clamp(320px, 36vw, 490px);
+}
+
+.horizontal-rail--photos .concert-frame {
+  display: grid;
+  align-content: start;
+  grid-template-rows: var(--photo-height) auto;
+  width: min(90%, calc(var(--photo-height) * var(--photo-ratio)));
+}
+
+.concert-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom left;
+}
+
+.concert-frame figcaption {
+  margin-top: 12px;
+  max-width: 57ch;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+@media (min-width: 960px) {
+  .horizontal-rail--projects .project-card.project-card-featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    padding: clamp(22px, 2.3vw, 34px);
+    gap: clamp(22px, 2.7vw, 42px);
+    width: 85%;
+  }
+
+  .horizontal-rail--projects
+    .project-card.project-card-featured
+    :is(.project-media, .project-card-body) {
+    padding: 0;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .horizontal-rail--photos {
+    --photo-height: clamp(200px, 68vw, 335px);
+  }
+}
+
+@media print {
+  .horizontal-rail__controls {
+    display: none;
+  }
+
+  .horizontal-rail__track {
+    display: grid;
+    overflow: visible;
+    gap: 1rem;
+  }
+
+  .horizontal-rail__track > * {
+    width: 100%;
+    break-inside: avoid;
+  }
+}

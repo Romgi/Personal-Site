@@ -144,6 +144,19 @@
   gap: var(--tile-gap);
 }
 
+.featured-project-model {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 1100px) {
+  .projects-page
+    .featured-project-collection.featured-projects:has(
+      .featured-project-model
+    ) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .featured-projects > *,
 .project-explorer .project-grid > * {
   min-width: 0;
@@ -277,25 +290,10 @@
   }
 }
 
-.home-robotics .robotics-feature-media {
-  overflow: hidden;
-  border-radius: var(--tile-radius) var(--tile-radius) 0 0;
-  background: var(--tile-surface);
-}
-
-.home-robotics .robotics-feature-media .portfolio-image {
-  border: 0;
-  border-radius: 0;
-}
-
-.home-robotics .robotics-feature-media figcaption {
-  border: 0;
-  padding: 20px var(--tile-inset) 0;
-}
-
 .home-robotics .experience-entry {
+  margin-top: var(--tile-gap);
   padding: var(--tile-inset);
-  border-radius: 0 0 var(--tile-radius) var(--tile-radius);
+  border-radius: var(--tile-radius);
   background: var(--tile-surface);
 }
 
@@ -463,27 +461,6 @@
   padding: var(--tile-inset);
   border-radius: var(--tile-radius);
   background: var(--tile-surface);
-}
-
-.music-page .music-gallery {
-  gap: var(--tile-gap);
-  align-items: start;
-}
-
-.music-page .music-gallery figure {
-  overflow: hidden;
-  border-radius: var(--tile-radius);
-  background: var(--tile-surface);
-}
-
-.music-page .music-gallery .portfolio-image {
-  border: 0;
-  border-radius: 0;
-}
-
-.music-page .music-gallery .media-caption {
-  margin: 0;
-  padding: 20px 24px;
 }
 
 /* A resume tile owns a whole subject; entries inside stay open and readable. */
@@ -716,10 +693,6 @@
 
   .music-page .repertoire-browser .repertoire-table tbody tr:hover {
     background: var(--tile-surface-raised);
-  }
-
-  .music-page .music-gallery > :nth-child(3) .portfolio-image {
-    aspect-ratio: 4 / 5;
   }
 
   .resume-page #contact {

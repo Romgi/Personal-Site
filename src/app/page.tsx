@@ -6,6 +6,8 @@ import Link from "next/link";
 import { ExpandableText } from "@/components/sections/ExpandableText";
 import { ExperienceCard } from "@/components/sections/ExperienceCard";
 import { HomeHero } from "@/components/sections/HomeHero";
+import { HorizontalRail } from "@/components/sections/HorizontalRail";
+import { ModelTransition } from "@/components/sections/ModelTransition";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
@@ -54,13 +56,11 @@ export default function Home() {
               <ArrowRight aria-hidden="true" size={16} />
             </ButtonLink>
           </div>
-          <div className="featured-projects">
+          <HorizontalRail variant="projects" label="Featured projects">
             {homeFeaturedProjects.map((project) => (
-              <AnimatedSection key={project.id}>
-                <ProjectCard project={project} featured />
-              </AnimatedSection>
+              <ProjectCard key={project.id} project={project} featured />
             ))}
-          </div>
+          </HorizontalRail>
         </Container>
       </section>
 
@@ -180,18 +180,16 @@ export default function Home() {
               </div>
             </article>
           </AnimatedSection>
-          <figure className="robotics-feature-media">
-            <PortfolioImage
-              src={featuredRobot.image}
-              alt={featuredRobot.imageAlt}
-              aspect="aspect-[16/9]"
-              sizes="(max-width: 768px) 100vw, 88vw"
-            />
-            <figcaption>
-              <span>{featuredRobot.title}</span>
-              <span>{featuredRobot.season}</span>
-            </figcaption>
-          </figure>
+          <ModelTransition
+            kind="drive"
+            image={featuredRobot.image}
+            imageAlt={featuredRobot.imageAlt}
+            eyebrow="Drivetrain / Team 854"
+            title="Swerve drive"
+            description="Each wheel steers and drives independently, so the robot can move sideways as it turns. Jonathan tuned Team 854’s drivetrain and built its autonomous routes with PathPlanner."
+            href="/projects#854-software-lead-2025"
+            linkLabel="Explore the 2025 season"
+          />
           <AnimatedSection>
             <ExperienceCard
               title={featuredRobot.title}

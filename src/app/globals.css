@@ -824,18 +824,6 @@ input {
 .repertoire-table tbody tr:hover {
   background: #7dbbff05;
 }
-.music-gallery {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 28px;
-  margin-top: 48px;
-}
-.music-gallery > :first-child {
-  grid-column: 1/-1;
-}
-.music-gallery > :first-child .portfolio-image {
-  aspect-ratio: 21/9;
-}
 .resume-page > section:not(.page-hero) {
   padding-block: 36px;
   background: transparent;
@@ -1016,13 +1004,6 @@ input {
   }
   .accomplishment-entry h3 {
     font-size: 30px;
-  }
-  .music-gallery {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .music-gallery > :first-child .portfolio-image {
-    aspect-ratio: 4/3;
   }
   .repertoire-table thead {
     display: none;

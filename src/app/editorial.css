@@ -160,34 +160,6 @@
   opacity: 0.85;
 }
 
-.robotics-feature-media {
-  position: relative;
-}
-
-.robotics-feature-media .portfolio-image {
-  aspect-ratio: 21 / 10;
-  border-radius: 12px;
-}
-
-.robotics-feature-media img {
-  object-position: center 48%;
-}
-
-.robotics-feature-media figcaption {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--hairline);
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.robotics-feature-media figcaption span:last-child {
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
 .home-robotics .experience-entry {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -369,18 +341,6 @@
   text-wrap: balance;
 }
 
-.music-gallery {
-  gap: 48px 32px;
-}
-
-.music-gallery > :nth-child(3) .portfolio-image {
-  aspect-ratio: 3 / 4;
-}
-
-.music-gallery > :nth-child(4) {
-  align-self: center;
-}
-
 .resume-page .page-hero {
   background: var(--surface);
 }
@@ -476,13 +436,6 @@
   .robotics-partner {
     width: 170px;
   }
-  .robotics-feature-media .portfolio-image {
-    aspect-ratio: 4 / 3;
-  }
-  .robotics-feature-media figcaption {
-    flex-direction: column;
-    gap: 4px;
-  }
   .home-robotics .experience-entry ul,
   .home-robotics .experience-entry > div:last-child {
     grid-column: auto;
@@ -547,9 +500,6 @@
   }
   .music-page .accomplishment-entry > p:last-child {
     grid-column: auto;
-  }
-  .music-gallery {
-    gap: 32px;
   }
   .resume-section > h2 {
     position: static;

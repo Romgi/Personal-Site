@@ -1,0 +1,205 @@
+.model-transition {
+  position: relative;
+  isolation: isolate;
+  margin-block-start: clamp(32px, 4vw, 64px);
+}
+
+.model-transition__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  align-items: center;
+  gap: clamp(24px, 4.5vw, 74px);
+  border-block: 1px solid var(--hairline);
+  background: var(--background);
+}
+
+.model-transition__copy {
+  padding-block: clamp(32px, 4vw, 64px);
+}
+
+.model-transition__eyebrow {
+  margin-bottom: 16px;
+  color: var(--accent);
+  font:
+    500 11px/1.6 var(--font-geist-mono),
+    monospace;
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+
+.model-transition h3 {
+  color: var(--foreground);
+  font:
+    550 clamp(42px, 4.45vw, 76px)/0.99 var(--font-hero-display),
+    sans-serif;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.model-transition__description {
+  max-width: 44ch;
+  margin-top: 20px;
+  color: var(--text-secondary);
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.7;
+}
+
+.model-transition__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 24px;
+}
+
+.model-transition__figure {
+  align-self: center;
+  min-width: 0;
+  margin-block: 16px;
+}
+
+.model-transition__art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1.56;
+  background: radial-gradient(
+    ellipse at 45% 38%,
+    #2a3039 0%,
+    #20252c 55%,
+    #191d23 100%
+  );
+}
+
+.model-transition__art::before {
+  position: absolute;
+  inset: 83% 23% 8%;
+  background: radial-gradient(
+    ellipse closest-side,
+    #06070a 2%,
+    transparent 100%
+  );
+  opacity: var(--model-shadow-opacity, 0.5);
+  content: "";
+}
+
+.model-transition__art .model-transition__poster {
+  object-fit: contain;
+}
+
+.model-transition__canvas,
+.model-transition__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.model-transition__canvas {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .model-transition[data-rendered] .model-transition__canvas {
+    opacity: 1;
+  }
+  .model-transition[data-rendered] .model-transition__poster {
+    visibility: hidden;
+  }
+}
+
+.model-transition__image {
+  overflow: hidden;
+  clip-path: circle(0);
+  background: #171a20;
+}
+
+.model-transition__image img {
+  object-fit: cover;
+}
+[data-model-transition="vision"] .model-transition__image img {
+  object-fit: contain;
+}
+
+.model-transition__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  color: var(--muted);
+  font:
+    400 11px/1.4 var(--font-geist-mono),
+    monospace;
+}
+
+.model-transition__caption button {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 4px 0 8px;
+  color: var(--text-secondary);
+  font: inherit;
+}
+
+.model-transition[data-interactive] .model-transition__caption button {
+  display: inline-flex;
+}
+.model-transition__caption button:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+
+.model-transition__still summary {
+  padding-block: 10px;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.model-transition__still div {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+.model-transition__still img {
+  object-fit: contain;
+}
+
+@media (min-width: 800px) and (min-height: 630px) and (prefers-reduced-motion: no-preference) {
+  .model-transition::after {
+    display: block;
+    height: min(18svh, 148px);
+    content: "";
+  }
+  .model-transition__stage {
+    position: sticky;
+    top: max(80px, calc(50svh - 16vw));
+  }
+}
+
+@media (max-width: 799px) {
+  .model-transition__stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .model-transition__copy {
+    padding-block: 32px 24px;
+  }
+  .model-transition__figure {
+    margin-block: 0 6px;
+  }
+  .model-transition__eyebrow {
+    margin-bottom: 12px;
+  }
+  .model-transition__description {
+    margin-top: 14px;
+  }
+  .model-transition__links {
+    margin-top: 16px;
+  }
+  .model-transition__art {
+    aspect-ratio: 1.45;
+  }
+}

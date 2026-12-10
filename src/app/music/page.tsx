@@ -1,4 +1,7 @@
 import { PerformanceVideo } from "@/components/sections/PerformanceVideo";
+import { HorizontalRail } from "@/components/sections/HorizontalRail";
+import Image from "next/image";
+import type { CSSProperties } from "react";
 import { AccomplishmentCard } from "@/components/sections/AccomplishmentCard";
 import { ArrowDownRight } from "lucide-react";
 import { RepertoireList } from "@/components/sections/RepertoireList";
@@ -149,25 +152,28 @@ export default function MusicPage() {
             title="Music gallery"
             description="Selected concert, ensemble, and trumpet photos from Jonathan's music portfolio."
           />
-          <div className="music-gallery">
-            {musicGallery.map((image, index) => (
-              <AnimatedSection key={image.alt}>
-                <figure>
-                  <PortfolioImage
-                    src={image.src}
-                    alt={image.alt}
-                    className="music-image"
-                    sizes={
-                      index === 0
-                        ? "(max-width: 767px) 100vw, 88vw"
-                        : "(max-width: 767px) 100vw, 50vw"
-                    }
-                  />
-                  <figcaption className="media-caption">{image.alt}</figcaption>
-                </figure>
-              </AnimatedSection>
+          <HorizontalRail variant="photos" label="Music gallery photographs">
+            {musicGallery.map((image) => (
+              <figure
+                key={image.src}
+                className="concert-frame"
+                style={
+                  {
+                    "--photo-ratio": image.width / image.height,
+                  } as CSSProperties
+                }
+              >
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  sizes="(max-width: 767px) 83vw, (max-width: 1439px) 56vw, 820px"
+                />
+                <figcaption>{image.alt}</figcaption>
+              </figure>
             ))}
-          </div>
+          </HorizontalRail>
         </Container>
       </section>
       <Container>

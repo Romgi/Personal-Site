@@ -1,6 +1,7 @@
 import { ArrowDownRight, ArrowRight, Trophy } from "lucide-react";
 import Image from "next/image";
 
+import { ModelTransition } from "@/components/sections/ModelTransition";
 import { ProjectCard } from "@/components/sections/ProjectCard";
 import { ProjectsExplorer } from "@/components/sections/ProjectsExplorer";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
@@ -88,12 +89,33 @@ export default function ProjectsPage() {
               <ArrowRight aria-hidden="true" size={16} />
             </ButtonLink>
           </div>
-          <div className="featured-projects">
-            {featuredProjects.map((project) => (
-              <AnimatedSection key={project.id}>
-                <ProjectCard project={project} featured />
-              </AnimatedSection>
-            ))}
+          <div className="featured-projects featured-project-collection">
+            {featuredProjects.map((project) =>
+              project.id === "apriltag-studio" &&
+              project.downloadUrl &&
+              project.githubUrl ? (
+                <div className="featured-project-model" key={project.id}>
+                  <ModelTransition
+                    kind="vision"
+                    image={project.image}
+                    imageAlt={project.imageAlt}
+                    eyebrow="Computer vision / OpenCV"
+                    title={project.title}
+                    description="Point a webcam at a printed tag to measure its position and orientation in 3D. Detection and calibration run locally on Windows."
+                    href={project.downloadUrl}
+                    linkLabel="Get the Windows app"
+                    secondaryLink={{
+                      href: project.githubUrl,
+                      label: "View source",
+                    }}
+                  />
+                </div>
+              ) : (
+                <AnimatedSection key={project.id}>
+                  <ProjectCard project={project} featured />
+                </AnimatedSection>
+              ),
+            )}
           </div>
         </Container>
       </section>

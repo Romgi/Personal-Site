@@ -254,26 +254,38 @@ export const ensembles = [
 export const musicGallery = [
   {
     src: "/images/music/elcamino.png",
+    width: 905,
+    height: 938,
     alt: "Jonathan Graydon performing El Camino Real with the McMaster Concert Band",
   },
   {
     src: "/images/music/conn-selmer.jpg",
+    width: 1024,
+    height: 768,
     alt: "Jonathan Graydon performing lead trumpet with the Conn-Selmer Centerstage Jazz Band",
   },
   {
     src: "/images/music/trumpetlake.jpg",
+    width: 750,
+    height: 1000,
     alt: "Jonathan Graydon with trumpet during an Etobicoke Youth Band trip",
   },
   {
     src: "/images/music/msu-starwars.jpg",
+    width: 2121,
+    height: 1206,
     alt: "McMaster Symphony Orchestra performing Star Wars",
   },
   {
     src: "/images/music/ophb.jpg",
+    width: 4032,
+    height: 3024,
     alt: "Ontario Provincial Honour Band at the Ontario Music Educators Association conference",
   },
   {
     src: "/images/music/oba.png",
+    width: 2557,
+    height: 1438,
     alt: "Ontario Band Association honour ensemble group photo on stage",
   },
 ];
