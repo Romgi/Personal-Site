@@ -19,14 +19,14 @@ uniform float points;
 varying float light;
 varying float distanceFade;
 void main() {
-  vec3 blue = mix(vec3(.086,.294,.839), vec3(.035,.12,.38), min(light, 1.));
+  vec3 blue = mix(vec3(.48,.59,.84), vec3(.76,.84,1.), min(light, 1.));
   float alpha = (.26 + light * .72) * distanceFade;
   if (points > .5) {
     float r = length(gl_PointCoord - .5) * 2.;
     float core = 1. - smoothstep(.08, .33, r);
     float halo = pow(max(0., 1. - r), 2.5);
     alpha = (core * .85 + halo * (.3 + light)) * distanceFade;
-    blue = mix(blue, vec3(.018,.07,.22), core * min(.4 + light, 1.));
+    blue = mix(blue, vec3(.88,.92,1.), core * min(.4 + light, 1.));
   }
   gl_FragColor = vec4(blue, clamp(alpha, 0., 1.));
 }`;
@@ -85,8 +85,8 @@ export function createComputationScene(
   }
   gl.useProgram(program);
   gl.enable(gl.BLEND);
-  // Source-over keeps blue marks legible on white and produces the
-  // premultiplied framebuffer expected by the transparent canvas compositor.
+  // Source-over produces the premultiplied framebuffer expected by the
+  // transparent canvas compositor.
   gl.blendFuncSeparate(
     gl.SRC_ALPHA,
     gl.ONE_MINUS_SRC_ALPHA,

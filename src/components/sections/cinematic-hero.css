@@ -56,13 +56,13 @@
   overflow: hidden;
   border-radius: 12px;
   background: var(--tile-surface);
-  box-shadow: 0 24px 58px rgb(22 48 87 / 14%);
+  box-shadow: 0 24px 58px rgb(0 0 0 / 38%);
 }
 
 .cinematic-hero .scene-project-image {
   position: relative;
   aspect-ratio: 16 / 10;
-  background: #ffffff;
+  background: var(--background);
 }
 
 .cinematic-hero .scene-project-image img {
@@ -90,9 +90,9 @@
 .cinematic-hero[data-page-scene="music"] {
   background: radial-gradient(
     ellipse at 58% 51%,
-    #dceaff 0%,
-    #eef5ff 30%,
-    #ffffff 70%
+    var(--surface-hover) 0%,
+    var(--surface) 30%,
+    var(--background) 70%
   );
 }
 
@@ -238,7 +238,7 @@
 
 .cinematic-hero .scene-explore-link:hover {
   background: var(--foreground);
-  color: #ffffff;
+  color: var(--on-accent);
 }
 
 .cinematic-hero .scene-cue {

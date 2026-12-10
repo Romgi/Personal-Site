@@ -40,8 +40,29 @@ export default function Home() {
         name={profile.name}
         title={profile.title}
         tagline={profile.tagline}
-        image={profile.profileImage}
       />
+
+      <section className="home-featured">
+        <Container>
+          <div className="home-featured-heading">
+            <SectionHeading
+              title="Featured projects"
+              description="RouteLab visualizes pathfinding algorithms. PC Turf helps a golf course maintenance team organize daily work."
+            />
+            <ButtonLink href="/projects" variant="ghost">
+              View all projects
+              <ArrowRight aria-hidden="true" size={16} />
+            </ButtonLink>
+          </div>
+          <div className="featured-projects">
+            {homeFeaturedProjects.map((project) => (
+              <AnimatedSection key={project.id}>
+                <ProjectCard project={project} featured />
+              </AnimatedSection>
+            ))}
+          </div>
+        </Container>
+      </section>
 
       <section
         id="home-content"
@@ -101,28 +122,6 @@ export default function Home() {
                 </AnimatedSection>
               ))}
             </div>
-          </div>
-        </Container>
-      </section>
-
-      <section className="border-y border-white/10 bg-white/[0.025] py-20 sm:py-24">
-        <Container>
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <SectionHeading
-              title="Featured projects"
-              description="RouteLab visualizes pathfinding algorithms. PC Turf helps a golf course maintenance team organize daily work."
-            />
-            <ButtonLink href="/projects" variant="ghost" className="self-start">
-              View all projects
-              <ArrowRight aria-hidden="true" size={16} />
-            </ButtonLink>
-          </div>
-          <div className="featured-projects">
-            {homeFeaturedProjects.map((project) => (
-              <AnimatedSection key={project.id}>
-                <ProjectCard project={project} featured />
-              </AnimatedSection>
-            ))}
           </div>
         </Container>
       </section>

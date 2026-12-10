@@ -3,9 +3,8 @@ import type { Viewport } from "next";
 import {
   Geist,
   Geist_Mono,
-  Big_Shoulders,
   Barlow_Condensed,
-  Bebas_Neue,
+  Big_Shoulders,
 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -21,19 +20,13 @@ import "./editorial.css";
 import "./tiles.css";
 import "./palette.css";
 
-const heroDisplay = Bebas_Neue({
-  variable: "--font-hero",
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
-});
-
-const display = Big_Shoulders({
-  variable: "--font-display",
+const heroDisplay = Big_Shoulders({
+  variable: "--font-hero-display",
   adjustFontFallback: false,
   subsets: ["latin"],
   display: "swap",
 });
+
 const condensed = Barlow_Condensed({
   variable: "--font-condensed",
   subsets: ["latin"],
@@ -116,8 +109,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
-  colorScheme: "light",
+  themeColor: "#101216",
+  colorScheme: "dark",
 };
 
 const personJsonLd = {
@@ -144,7 +137,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} ${condensed.variable} ${heroDisplay.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${condensed.variable} ${heroDisplay.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <script type="application/ld+json">

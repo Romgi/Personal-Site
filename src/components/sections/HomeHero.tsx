@@ -1,17 +1,25 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
+import { Bebas_Neue } from "next/font/google";
 import { ComputationField } from "@/components/ui/ComputationField";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import "./home-hero.css";
+
+const titleFace = Bebas_Neue({
+  variable: "--font-hero",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
 
 type HomeHeroProps = {
   name: string;
   title: string;
   tagline: string;
-  image: { src: string; alt: string };
 };
 
 export function HomeHero({ name, title, tagline }: HomeHeroProps) {
   return (
-    <div className="home-opening">
+    <div className={`home-opening ${titleFace.variable}`}>
       <section
         className="flight-hero title-card"
         aria-label="Portfolio introduction"

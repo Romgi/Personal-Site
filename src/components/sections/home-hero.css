@@ -1,0 +1,356 @@
+.home-opening {
+  position: relative;
+}
+
+.title-card {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: clip;
+  padding: 130px 6% 64px;
+  background: var(--background);
+}
+
+.title-card .computation-field,
+.title-card .computation-visual,
+.title-card-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.title-card .computation-visual {
+  overflow: hidden;
+  opacity: 0.9;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 16%,
+    #000 82%,
+    transparent
+  );
+}
+
+.computation-visual canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.computation-fallback {
+  position: absolute;
+  top: 0;
+  left: 45%;
+  width: 55%;
+  height: 100%;
+  opacity: 0.75;
+}
+
+.computation-field[data-ready="true"] canvas {
+  opacity: 1;
+}
+
+.computation-field[data-ready="true"] .computation-fallback {
+  opacity: 0;
+}
+
+.title-card-shade {
+  z-index: 1;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(16 18 22 / 19%),
+    rgb(16 18 22 / 52%) 60%,
+    rgb(16 18 22 / 94%)
+  );
+}
+
+.title-card-heading,
+.title-card-bridge {
+  position: relative;
+  z-index: 2;
+}
+
+.title-card-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+}
+
+.title-card .flight-name {
+  margin: 0;
+  font:
+    400 clamp(96px, 15vw, 230px)/0.83 var(--font-hero),
+    sans-serif;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.title-card-word {
+  display: block;
+  transform-origin: center;
+}
+
+.title-card .flight-role {
+  max-width: 760px;
+  margin: 0;
+  color: var(--accent);
+  font:
+    500 16px/1.5 var(--font-condensed),
+    sans-serif;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.title-card-bridge {
+  max-width: 720px;
+  margin-top: 100px;
+}
+
+.title-card-bridge h2 {
+  font:
+    550 clamp(64px, 6.8vw, 104px)/0.95 var(--font-display),
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.title-card .flight-intro {
+  max-width: 510px;
+  margin: 24px 0 0;
+  font:
+    400 20px/1.5 var(--font-condensed),
+    sans-serif;
+}
+
+.title-card .flight-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.title-card .flight-actions .button {
+  width: 16.3vw;
+  height: 52px;
+}
+
+.title-card-scroll {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 52px;
+  color: var(--muted);
+  font:
+    13px/1.4 var(--font-geist-sans),
+    sans-serif;
+}
+
+.title-card-cue {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.title-card-track {
+  width: 140px;
+  height: 1px;
+  overflow: hidden;
+  background: var(--hairline);
+}
+
+.title-card-progress {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.title-card.is-scroll-scene {
+  height: 100svh;
+  min-height: 0;
+  padding: 0;
+}
+
+.is-scroll-scene .title-card-heading {
+  position: absolute;
+  inset: 108px 5% 160px;
+  justify-content: center;
+}
+
+.is-scroll-scene .title-card-bridge {
+  position: absolute;
+  inset: 105px auto 140px 9%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 80%;
+  max-width: 700px;
+  margin: 0;
+}
+
+.is-scroll-scene .title-card-scroll {
+  position: absolute;
+  right: 5%;
+  bottom: 28px;
+  left: 5%;
+  margin: 0;
+}
+
+@media (max-width: 1100px) {
+  .title-card .computation-visual {
+    opacity: 0.65;
+  }
+
+  .title-card .flight-name {
+    font-size: 20vw;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .title-card .flight-actions .button {
+    flex: 1;
+    width: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .title-card:not(.is-scroll-scene) {
+    padding: 125px 24px 48px;
+  }
+
+  .title-card .flight-name {
+    font-size: 29vw;
+    line-height: 0.88;
+  }
+
+  .title-card .flight-role {
+    max-width: 330px;
+    font-size: 13px;
+    letter-spacing: 0.065em;
+  }
+
+  .computation-fallback {
+    left: 4%;
+    width: 110%;
+  }
+
+  .title-card-bridge {
+    margin-top: 80px;
+  }
+
+  .title-card-bridge h2 {
+    font-size: clamp(54px, 14vw, 70px);
+  }
+
+  .title-card .flight-intro {
+    margin-top: 20px;
+    font-size: 18px;
+  }
+
+  .title-card .flight-actions {
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .title-card .flight-actions .button {
+    width: auto;
+    height: auto;
+    min-width: 130px;
+    min-height: 52px;
+    gap: 10px;
+    padding: 12px 10px;
+    font-size: 15px;
+  }
+
+  .is-scroll-scene .title-card-heading {
+    inset: 100px 24px 180px;
+  }
+
+  .is-scroll-scene .title-card-bridge {
+    inset: 100px 24px 185px;
+    width: auto;
+  }
+
+  .is-scroll-scene .title-card-scroll {
+    right: 24px;
+    bottom: 24px;
+    left: 24px;
+    gap: 12px;
+    font-size: 11px;
+  }
+
+  .title-card-track {
+    width: 40px;
+  }
+
+  .title-card-cue {
+    gap: 7px;
+  }
+}
+
+@media (max-width: 360px) {
+  .title-card .flight-actions .button {
+    flex: 1;
+    min-width: 0;
+    gap: 8px;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+}
+
+@media (min-height: 540px) and (max-height: 679px) {
+  .is-scroll-scene .title-card-heading {
+    inset: 88px 24px 130px;
+    gap: 20px;
+  }
+
+  .title-card.is-scroll-scene .flight-name {
+    font-size: min(29vw, 29svh);
+  }
+
+  .is-scroll-scene .title-card-bridge {
+    inset-block: 88px 130px;
+  }
+
+  .is-scroll-scene .title-card-bridge h2 {
+    font-size: clamp(40px, 8svh, 54px);
+  }
+
+  .title-card.is-scroll-scene .flight-intro {
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  .title-card.is-scroll-scene .flight-actions {
+    margin-top: 16px;
+  }
+
+  .is-scroll-scene .title-card-scroll {
+    bottom: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title-card-scroll {
+    display: none;
+  }
+}
+
+@media print {
+  .computation-field,
+  .title-card-scroll,
+  .title-card-shade {
+    display: none;
+  }
+
+  .title-card {
+    min-height: 0;
+  }
+}

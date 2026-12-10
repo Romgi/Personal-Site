@@ -1,20 +1,46 @@
 /* Content surfaces inherit the palette of their section or individual tile. */
 :root {
-  --tile-surface: #edf3fb;
-  --tile-surface-raised: #deebff;
-  --tile-surface-hover: #dce8f8;
-  --tile-radius: 16px;
+  --tile-surface: var(--surface);
+  --tile-surface-raised: #20252e;
+  --tile-surface-hover: var(--surface-hover);
+  --tile-radius: 10px;
   --tile-gap: 24px;
   --tile-inset: clamp(24px, 2.5vw, 40px);
 }
 
-.home-page > section:has(.featured-projects),
 .home-page .home-music,
 .projects-page #all-projects,
 .projects-page #robotics,
 .music-page .music-section {
   border: 0;
   background: transparent;
+}
+
+.home-page .home-featured {
+  padding-bottom: clamp(64px, 6vw, 96px);
+}
+
+.home-featured-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--hairline);
+  padding-top: clamp(30px, 3vw, 44px);
+}
+
+.home-featured-heading .section-description {
+  max-width: 55ch;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.home-featured-heading > a {
+  flex-shrink: 0;
+}
+
+.home-featured .featured-projects {
+  margin-top: 32px;
 }
 
 .page-intro-tools {
@@ -49,7 +75,7 @@
 
 /* Three disciplines, each with a complete reading and navigation surface. */
 .home-about .home-highlights {
-  grid-template-columns: 1.2fr 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--tile-gap);
   margin-top: 48px;
   border: 0;
@@ -65,7 +91,7 @@
   align-items: stretch;
   justify-content: space-between;
   gap: 40px;
-  min-height: 360px;
+  min-height: 260px;
   height: 100%;
   padding: var(--tile-inset);
   border: 0;
@@ -85,8 +111,10 @@
 }
 
 .home-about .highlight-link h3 {
-  max-width: 12ch;
-  font-size: clamp(36px, 3.9vw, 56px);
+  font:
+    500 clamp(25px, 2.1vw, 32px)/1.15 var(--font-geist-sans),
+    sans-serif;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
@@ -165,7 +193,10 @@
 }
 
 .project-card.project-card-featured .project-title {
-  font-size: clamp(38px, 3.3vw, 52px);
+  font:
+    500 clamp(28px, 2.25vw, 36px)/1.1 var(--font-geist-sans),
+    sans-serif;
+  letter-spacing: -0.035em;
 }
 
 .project-card.project-card .project-technology {
@@ -183,7 +214,7 @@
   min-height: 48px;
   padding: 12px 16px;
   border-radius: 8px;
-  background: var(--surface);
+  background: var(--tile-surface-raised);
 }
 
 .project-card.project-card .project-details summary:hover {
@@ -571,7 +602,7 @@
   }
 
   .home-about .highlight-link {
-    min-height: 300px;
+    min-height: 240px;
   }
 
   .music-page .accomplishment-list {
@@ -599,6 +630,11 @@
     --tile-inset: 24px;
   }
 
+  .home-featured-heading {
+    flex-direction: column;
+    gap: 4px;
+  }
+
   .home-about .home-highlights,
   .music-page .featured-repertoire,
   .music-page .accomplishment-list {
@@ -621,7 +657,7 @@
 
   .home-about .highlight-link h3 {
     max-width: none;
-    font-size: clamp(36px, 10vw, 46px);
+    font-size: 28px;
   }
 
   .home-about .highlight-description > span {
@@ -637,7 +673,7 @@
   }
 
   .project-card.project-card-featured .project-title {
-    font-size: 40px;
+    font-size: 28px;
   }
 
   .project-explorer {

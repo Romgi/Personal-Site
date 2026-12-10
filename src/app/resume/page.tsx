@@ -18,6 +18,7 @@ import {
   workExperience,
 } from "@/data/resume";
 import { createPageMetadata } from "@/lib/metadata";
+import "../inner-pages.css";
 
 export const metadata = createPageMetadata({
   title: "Resume and contact",

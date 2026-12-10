@@ -181,7 +181,10 @@ export default function ProjectsPage() {
                         alt=""
                         fill
                         sizes="(max-width: 1024px) 0px, 40vw"
-                        className="object-contain"
+                        className={cn(
+                          "object-contain",
+                          experience.gameLogoInvert && "invert",
+                        )}
                       />
                     </div>
                   ))}
@@ -235,7 +238,7 @@ export default function ProjectsPage() {
                           }
                         />
                         {experience.imageFit !== "contain" && (
-                          <span className="absolute left-4 top-4 rounded-md bg-white/95 px-2.5 py-1 font-mono text-[11px] font-medium tracking-wide text-blue-100 backdrop-blur">
+                          <span className="absolute left-4 top-4 rounded-md bg-background px-2.5 py-1 text-xs font-medium text-foreground">
                             {experience.year} - {experience.seasonName}
                           </span>
                         )}

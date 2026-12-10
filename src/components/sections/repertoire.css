@@ -39,6 +39,8 @@
 
 .repertoire-search-field:focus-within {
   border-color: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .repertoire-search-field > svg {
